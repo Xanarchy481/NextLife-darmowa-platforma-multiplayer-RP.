@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NextLife — Multiplayer RP</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#070914;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #25243d}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px}
+.logo span{color:#bd48ff}
+nav a{color:#bbb;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{text-align:center;padding:100px 20px 85px;background:radial-gradient(ellipse at 50% 20%,#422064 0%,#111329 48%,#070914 80%)}
+.hero h1{font-size:clamp(42px,8vw,76px);margin-bottom:18px}
+.hero h1 span{background:linear-gradient(90deg,#ed42d4,#4d8cff);color:transparent;background-clip:text}
+.hero p{color:#c3c4d5;font-size:18px;line-height:1.6;max-width:620px;margin:0 auto 30px}
+.btn{display:inline-block;padding:15px 32px;border-radius:10px;background:linear-gradient(90deg,#db36ce,#477cff);color:white;text-decoration:none;font-weight:bold}
+section{padding:55px 7%}
+h2{text-align:center;font-size:30px;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:#111528;border:1px solid #292747;border-radius:15px;padding:25px}
+.card h3{color:#ce65ff;margin-bottom:12px}
+.card p{color:#b9bbcc;line-height:1.6;font-size:14px}
+.status{text-align:center;color:#9da1b7;margin-top:25px}
+footer{text-align:center;padding:30px;color:#85889f;border-top:1px solid #292747}
+@media(max-width:600px){nav a{margin-left:9px;font-size:12px}.hero{padding:75px 18px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">N<span>×</span> NEXTLIFE</div>
+<nav><a href="#start">Start</a><a href="#about">O projekcie</a><a href="#features">Funkcje</a></nav>
+</header>
+<main>
+<div class="hero" id="start">
+<h1>TWOJE MIASTO.<br><span>TWOJE ŻYCIE.</span></h1>
+<p>NextLife — projekt darmowej platformy multiplayer RolePlay. Tworzymy nowe możliwości dla społeczności graczy.</p>
+<a class="btn" href="#about">POZNAJ NEXTLIFE</a>
+<div class="status">● Projekt w budowie</div>
+</div>
+<section id="about">
+<h2>O projekcie NextLife</h2>
+<div class="cards">
+<div class="card"><h3>Nasza wizja</h3><p>Chcemy stworzyć platformę, która połączy fanów RolePlay i pozwoli rozwijać własne społeczności.</p></div>
+<div class="card"><h3>Dla społeczności</h3><p>Naszym celem jest udostępnienie narzędzi dla graczy i twórców serwerów.</p></div>
+<div class="card"><h3>Nasza przyszłość</h3><p>Przygotowujemy projekt z myślą o możliwościach, jakie zaoferuje GTA 6.</p></div>
+</div>
+</section>
+<section id="features">
+<h2>Co planujemy?</h2>
+<div class="cards">
+<div class="card"><h3>01 — Konta</h3><p>System rejestracji i profili użytkowników.</p></div>
+<div class="card"><h3>02 — Serwery</h3><p>Lista społeczności i serwerów RolePlay.</p></div>
+<div class="card"><h3>03 — Launcher</h3><p>Własny launcher, jeśli pozwolą na to możliwości techniczne gry.</p></div>
+</div>
+</section>
+</main>
+<footer>© 2026 NextLife. Niezależny projekt społecznościowy. Nie jest powiązany z Rockstar Games.</footer>
+</body>
+</html>
