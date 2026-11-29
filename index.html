@@ -205,13 +205,13 @@ section h2 {
     background: #080914;
 }
 
-/* LOGIN SECTION */
+/* LOGIN */
 
 #login {
     background: #0c0d19;
 }
 
-.login-box {
+.login-card {
     max-width: 450px;
     margin: auto;
     background: #131425;
@@ -220,7 +220,7 @@ section h2 {
     border-radius: 15px;
 }
 
-.login-box p {
+.login-card p {
     color: #aaa;
     margin-bottom: 25px;
     line-height: 1.6;
@@ -325,6 +325,7 @@ footer {
 
         <div class="card">
             <h3>Nasza wizja</h3>
+
             <p>
                 Tworzymy platformę, która pozwoli graczom
                 budować własne historie i rozwijać swoje postacie.
@@ -333,6 +334,7 @@ footer {
 
         <div class="card">
             <h3>Dla społeczności</h3>
+
             <p>
                 Chcemy stworzyć miejsce dla graczy,
                 administratorów serwerów i twórców.
@@ -341,6 +343,7 @@ footer {
 
         <div class="card">
             <h3>Nasza przyszłość</h3>
+
             <p>
                 NextLife jest rozwijanym projektem.
                 Kolejne funkcje będą pojawiały się wraz z rozwojem platformy.
@@ -366,6 +369,7 @@ footer {
 
         <div class="card">
             <h3>Konta</h3>
+
             <p>
                 System kont użytkowników i profile graczy.
             </p>
@@ -373,6 +377,7 @@ footer {
 
         <div class="card">
             <h3>Serwery</h3>
+
             <p>
                 Możliwość odkrywania i dołączania
                 do serwerów RolePlay.
@@ -381,6 +386,7 @@ footer {
 
         <div class="card">
             <h3>Launcher</h3>
+
             <p>
                 W przyszłości planujemy własny launcher
                 platformy NextLife.
@@ -391,34 +397,50 @@ footer {
 
 </section>
 
-<!-- LOGIN -->
+<!-- LOGIN / REGISTER -->
 
 <section class="content-section" id="login">
 
-    <h2>Twoje konto</h2>
+    <h2>Witaj w NextLife</h2>
 
     <p class="section-description">
-        Dołącz do NextLife i bądź częścią przyszłości projektu.
+        Zaloguj się na swoje konto lub stwórz nowe,
+        aby dołączyć do społeczności NextLife.
     </p>
 
-    <div class="login-box">
+    <div class="cards">
 
-        <h3 style="margin-bottom: 15px;">Witaj w NextLife</h3>
+        <div class="card">
 
-        <p>
-            System logowania i rejestracji jest obecnie
-            w przygotowaniu.
-        </p>
+            <h3>Masz już konto?</h3>
 
-        <button class="main-button" onclick="loginUser()">
-            LOGIN
-        </button>
+            <p>
+                Zaloguj się i wróć do swojej przygody.
+            </p>
 
-        <br><br>
+            <br>
 
-        <button class="main-button" onclick="registerUser()">
-            UTWÓRZ KONTO
-        </button>
+            <button class="main-button" onclick="loginUser()">
+                ZALOGUJ SIĘ
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Nie masz jeszcze konta?</h3>
+
+            <p>
+                Dołącz do NextLife i utwórz swoje konto.
+            </p>
+
+            <br>
+
+            <button class="main-button" onclick="registerUser()">
+                ZAREJESTRUJ SIĘ
+            </button>
+
+        </div>
 
     </div>
 
