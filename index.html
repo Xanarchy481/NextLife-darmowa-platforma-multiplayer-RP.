@@ -39,7 +39,7 @@ margin-left:20px;
 font-size:14px
 }
 
-nav a:hover{color:#fff}
+nav a:hover{color:white}
 
 .hero{
 text-align:center;
@@ -118,6 +118,8 @@ color:#9da1b7;
 margin-top:25px
 }
 
+/* KONTO */
+
 .account-box{
 max-width:450px;
 margin:auto;
@@ -153,7 +155,8 @@ border:1px solid #494566;
 border-radius:10px;
 color:white;
 text-decoration:none;
-background:#171a2d
+background:#171a2d;
+cursor:pointer
 }
 
 footer{
@@ -179,6 +182,7 @@ header{padding:18px 5%}
 <body>
 
 <header>
+
 <div class="logo">N<span>×</span> NEXTLIFE</div>
 
 <nav>
@@ -187,12 +191,141 @@ header{padding:18px 5%}
 <a href="#features">Funkcje</a>
 <a href="#account">Konto</a>
 </nav>
+
 </header>
 
 <main>
 
+<!-- START -->
+
 <div class="hero" id="start">
+
 <h1>TWOJE MIASTO.<br><span>TWOJE ŻYCIE.</span></h1>
 
 <p>
 NextLife — projekt płatnej platformy multiplayer RolePlay.
+Tworzymy nowe możliwości dla społeczności graczy.
+</p>
+
+<a class="btn" href="#about">POZNAJ NEXTLIFE</a>
+
+<div class="status">● Projekt w budowie</div>
+
+</div>
+
+<!-- O PROJEKCIE -->
+
+<section id="about">
+
+<h2>O projekcie NextLife</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Nasza wizja</h3>
+<p>
+Chcemy stworzyć platformę, która połączy fanów RolePlay
+i pozwoli rozwijać własne społeczności.
+</p>
+</div>
+
+<div class="card">
+<h3>Dla społeczności</h3>
+<p>
+Naszym celem jest udostępnienie narzędzi dla graczy
+i twórców serwerów.
+</p>
+</div>
+
+<div class="card">
+<h3>Nasza przyszłość</h3>
+<p>
+Przygotowujemy projekt z myślą o możliwościach,
+jakie zaoferuje GTA 6.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- FUNKCJE -->
+
+<section id="features">
+
+<h2>Co planujemy?</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>01 — Konta</h3>
+<p>System rejestracji i profili użytkowników.</p>
+</div>
+
+<div class="card">
+<h3>02 — Serwery</h3>
+<p>Lista społeczności i serwerów RolePlay.</p>
+</div>
+
+<div class="card">
+<h3>03 — Launcher</h3>
+<p>
+Własny launcher, jeśli pozwolą na to możliwości
+techniczne gry.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- KONTO -->
+
+<section id="account">
+
+<h2>Konto NextLife</h2>
+
+<div class="account-box">
+
+<h3>Dołącz do NextLife</h3>
+
+<p>
+Załóż konto i dołącz do naszej społeczności.
+Zyskaj dostęp do przyszłych funkcji platformy.
+</p>
+
+<div class="account-buttons">
+
+<button class="btn" onclick="registerUser()">
+ZAREJESTRUJ SIĘ
+</button>
+
+<button class="secondary-btn" onclick="loginUser()">
+ZALOGUJ SIĘ
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+© 2026 NextLife. Niezależny projekt społecznościowy.
+Nie jest powiązany z Rockstar Games.
+</footer>
+
+<script>
+function registerUser(){
+alert("Rejestracja NextLife będzie wkrótce dostępna!");
+}
+
+function loginUser(){
+alert("Logowanie NextLife będzie wkrótce dostępne!");
+}
+</script>
+
+</body>
+</html>
