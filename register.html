@@ -1,4 +1,577 @@
+<!
 <!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rejestracja | NextLife</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #080914;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #252538;
+    background: #080914;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #d82cdb;
+}
+
+.back {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back:hover {
+    color: white;
+}
+
+main {
+    min-height: calc(100vh - 75px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background: radial-gradient(
+        circle at top,
+        #39205b 0%,
+        #15152c 35%,
+        #080914 75%
+    );
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 500px;
+    background: #131425;
+    border: 1px solid #292941;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 70px #0005;
+}
+
+.logo-small {
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #aaa;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, #d52bd8, #4777ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    text-align: center;
+    color: #aaa;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ddd;
+}
+
+.form-group input {
+    display: block;
+    width: 100%;
+    height: 55px;
+    padding: 15px;
+    background: #080914;
+    border: 1px solid #33334d;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.form-group input:focus {
+    border-color: #884bda;
+    box-shadow: 0 0 0 3px #884bda20;
+}
+
+.form-group input::placeholder {
+    color: #777;
+}
+
+.field-info {
+    color: #777;
+    font-size: 12px;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+.submit-button {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #d52bd8, #4777ff);
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.submit-button:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+}
+
+.submit-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.message {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.success {
+    color: #4ade80;
+}
+
+.error {
+    color: #ff6b6b;
+}
+
+.info {
+    color: #aaa;
+}
+
+.switch {
+    text-align: center;
+    color: #aaa;
+    font-size: 14px;
+    margin-top: 28px;
+    line-height: 1.7;
+}
+
+.switch a {
+    display: inline-block;
+    color: #c65cff;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.switch a:hover {
+    color: white;
+}
+
+@media (max-width: 500px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .auth-card {
+        padding: 30px 22px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    main {
+        padding: 25px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">N<span>×</span> NEXTLIFE</div>
+
+    <a class="back" href="login.html">
+        ← Logowanie
+    </a>
+</header>
+
+<main>
+
+    <div class="auth-card">
+
+        <div class="logo-small">
+            NEXTLIFE ACCOUNT
+        </div>
+
+        <h1>REJESTRACJA</h1>
+
+        <p class="subtitle">
+            Stwórz swoje konto NextLife i dołącz do społeczności.
+        </p>
+
+        <form id="registerForm">
+
+            <!-- NICK -->
+
+            <div class="form-group">
+
+                <label for="nick">
+                    Nick użytkownika
+                </label>
+
+                <input
+                    type="text"
+                    id="nick"
+                    name="nick"
+                    placeholder="Wpisz swój nick"
+                    autocomplete="username"
+                    minlength="3"
+                    maxlength="20"
+                    required>
+
+                <div class="field-info">
+                    3–20 znaków. Litery, cyfry i znak _.
+                </div>
+
+            </div>
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">
+                    Adres e-mail
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Wpisz adres e-mail"
+                    autocomplete="email"
+                    required>
+
+            </div>
+
+            <!-- HASŁO -->
+
+            <div class="form-group">
+
+                <label for="password">
+                    Hasło
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Minimum 6 znaków"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required>
+
+            </div>
+
+            <!-- POWTÓRZ HASŁO -->
+
+            <div class="form-group">
+
+                <label for="confirmPassword">
+                    Powtórz hasło
+                </label>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    placeholder="Wpisz hasło ponownie"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required>
+
+            </div>
+
+            <!-- PRZYCISK -->
+
+            <button
+                type="submit"
+                class="submit-button"
+                id="registerButton">
+
+                UTWÓRZ KONTO
+
+            </button>
+
+        </form>
+
+        <div
+            class="message"
+            id="message">
+        </div>
+
+        <div class="switch">
+
+            Masz już konto?
+
+            <br>
+
+            <a href="login.html">
+                ZALOGUJ SIĘ
+            </a>
+
+        </div>
+
+        <div class="switch">
+            <a href="index.html">
+                ← Powrót na stronę główną
+            </a>
+        </div>
+
+    </div>
+
+</main>
+
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const SUPABASE_URL =
+    "https://jcwvavqbahwpsqwqqije.supabase.co";
+
+const SUPABASE_KEY =
+    "sb_publishable_RyoCYO3qTH1hcOFl7H9sBw_YQiQboog";
+
+const supabaseClient =
+    window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
+
+const registerForm =
+    document.getElementById("registerForm");
+
+const registerButton =
+    document.getElementById("registerButton");
+
+const message =
+    document.getElementById("message");
+
+
+function showMessage(text, type) {
+
+    message.textContent = text;
+
+    message.className = "message";
+
+    if (type) {
+        message.classList.add(type);
+    }
+
+}
+
+
+registerForm.addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const username =
+            document.getElementById("nick")
+            .value.trim();
+
+        const email =
+            document.getElementById("email")
+            .value.trim();
+
+        const password =
+            document.getElementById("password")
+            .value;
+
+        const confirmPassword =
+            document.getElementById("confirmPassword")
+            .value;
+
+
+        /* WALIDACJA NICKU */
+
+        if (
+            !/^[a-zA-Z0-9_]{3,20}$/.test(username)
+        ) {
+
+            showMessage(
+                "Nick musi mieć od 3 do 20 znaków. Dozwolone są litery, cyfry i znak podkreślenia.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        /* WALIDACJA HASŁA */
+
+        if (password.length < 6) {
+
+            showMessage(
+                "Hasło musi mieć minimum 6 znaków.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        /* PORÓWNANIE HASEŁ */
+
+        if (password !== confirmPassword) {
+
+            showMessage(
+                "Hasła nie są identyczne.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        registerButton.disabled = true;
+
+        registerButton.textContent =
+            "TWORZENIE KONTA...";
+
+        showMessage("", "");
+
+
+        try {
+
+            const { data, error } =
+                await supabaseClient.auth.signUp({
+
+                    email: email,
+
+                    password: password,
+
+                    options: {
+
+                        data: {
+                            username: username
+                        },
+
+                        emailRedirectTo:
+                            "https://xanarchy481.github.io/NextLife-darmowa-platforma-multiplayer-RP/"
+
+                    }
+
+                });
+
+
+            if (error) {
+                throw error;
+            }
+
+
+            if (data.user && !data.session) {
+
+                showMessage(
+                    "Konto zostało utworzone! Sprawdź swoją skrzynkę e-mail i potwierdź adres. Następnie możesz się zalogować.",
+                    "success"
+                );
+
+                registerForm.reset();
+
+            } else {
+
+                showMessage(
+                    "Konto utworzone pomyślnie! Przenosimy Cię do logowania.",
+                    "success"
+                );
+
+                setTimeout(function() {
+
+                    window.location.href =
+                        "login.html";
+
+                }, 1500);
+
+            }
+
+
+        } catch (error) {
+
+            showMessage(
+                "Błąd rejestracji: " + error.message,
+                "error"
+            );
+
+        } finally {
+
+            registerButton.disabled = false;
+
+            registerButton.textContent =
+                "UTWÓRZ KONTO";
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
+ html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
