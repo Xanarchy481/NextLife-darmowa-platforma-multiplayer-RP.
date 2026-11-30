@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NextLife | Panel gracza</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #080b10;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+:root {
+    --accent: #c5ff4a;
+    --accent-dark: #9bd72e;
+    --panel: #111720;
+    --border: rgba(255,255,255,0.08);
+    --muted: #9ca3af;
+}
+
+header {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,11,16,0.95);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.username-small {
+    color: var(--muted);
+}
+
+.logout-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: white;
+    padding: 11px 18px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.logout-btn:hover {
+    background: #ff4545;
+    border-color: #ff4545;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 50px 25px;
+}
+
+.welcome {
+    margin-bottom: 40px;
+}
+
+.welcome h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 12px;
+}
+
+.welcome h1 span {
+    color: var(--accent);
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.profile-card {
+    background: linear-gradient(135deg, #151d28, #10151d);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 35px;
+    animation: fadeIn 0.5s ease;
+}
+
+.avatar {
+    width: 90px;
+    height: 90px;
+    min-width: 90px;
+    background: var(--accent);
+    color: #101510;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.profile-info h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.profile-info p {
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--accent);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+}
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    transition: 0.25s;
+    min-height: 180px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(197,255,74,0.35);
+}
+
+.card-icon {
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.card-button {
+    margin-top: 18px;
+    background: rgba(197,255,74,0.08);
+    border: 1px solid rgba(197,255,74,0.2);
+    color: var(--accent);
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.card-button:hover {
+    background: rgba(197,255,74,0.15);
+}
+
+.loading {
+    text-align: center;
+    padding: 100px 20px;
+    color: var(--muted);
+}
+
+.error {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.error h2 {
+    margin-bottom: 15px;
+}
+
+.error button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px;
+    text-align: center;
+    color: #687080;
+    margin-top: 70px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 800px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 0 20px;
+    }
+
+    main {
+        padding: 35px 18px;
+    }
+
+    .profile-card {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 500px) {
+    .username-small {
+        display: none;
+    }
+
+    .profile-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .avatar {
+        width: 70px;
+        height: 70px;
+        min-width: 70px;
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading" class="loading">
+    Ładowanie panelu NextLife...
+</div>
+
+<div id="app" style="display:none;">
+
+<header>
+    <div class="logo">NEXT<span>LIFE</span></div>
+
+    <div class="header-right">
+        <span class="username-small" id="headerUsername"></span>
+        <button class="logout-btn" id="logoutBtn">Wyloguj</button>
+    </div>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <h1>Witaj, <span id="username">Graczu</span> 👋</h1>
+        <p>Witaj w swoim centrum NextLife. Tutaj zarządzaj swoim kontem i przyszłą rozgrywką.</p>
+    </section>
+
+    <section class="profile-card">
+
+        <div class="avatar" id="avatar">
+            N
+        </div>
+
+        <div class="profile-info">
+            <h2 id="profileUsername">Gracz</h2>
+            <p id="profileEmail">Ładowanie emaila...</p>
+            <div class="status">
+                <span class="status-dot"></span>
+                Konto aktywne
+            </div>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">Twoje centrum gracza</h2>
+
+    <section class="cards">
+
+        <div class="card">
+            <div class="card-icon">🎮</div>
+            <h3>Serwery RP</h3>
+            <p>W przyszłości tutaj znajdziesz listę serwerów NextLife i możliwość dołączenia do rozgrywki.</p>
+            <button class="card-button" onclick="comingSoon()">
+                Wkrótce
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">👤</div>
+            <h3>Moje postacie</h3>
+            <p>Zarządzaj swoimi postaciami roleplay i ich historią.</p>
+            <button class="card-button" onclick="comingSoon()">
+                Wkrótce
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⚙️</div>
+            <h3>Ustawienia konta</h3>
+            <p>W przyszłości zmienisz tutaj dane profilu, avatar oraz ustawienia prywatności.</p>
+            <button class="card-button" onclick="comingSoon()">
+                Wkrótce
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    NextLife © 2026 | Twoje centrum RolePlay
+</footer>
+
+</div>
+
+<div id="error" class="error" style="display:none;">
+    <h2>Nie jesteś zalogowany</h2>
+    <p>Musisz zalogować się, aby zobaczyć panel gracza.</p>
+    <button onclick="window.location.href='login.html'">
+        Przejdź do logowania
+    </button>
+</div>
+
+<script>
+const SUPABASE_URL = "https://jcwvavqbahwpsqwqqije.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_RyoCYO3qTH1hcOFl7H9sBw_YQiQboog";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+async function initDashboard() {
+
+    const loading = document.getElementById("loading");
+    const app = document.getElementById("app");
+    const error = document.getElementById("error");
+
+    const {
+        data: { session },
+        error: sessionError
+    } = await supabaseClient.auth.getSession();
+
+    if (sessionError || !session) {
+        loading.style.display = "none";
+        error.style.display = "block";
+        return;
+    }
+
+    const user = session.user;
+
+    const { data: profile, error: profileError } =
+        await supabaseClient
+            .from("profiles")
+            .select("username, avatar_url")
+            .eq("id", user.id)
+            .single();
+
+    let username = "Gracz";
+
+    if (profile && profile.username) {
+        username = profile.username;
+    } else if (user.user_metadata && user.user_metadata.username) {
+        username = user.user_metadata.username;
+    }
+
+    document.getElementById("username").textContent = username;
+    document.getElementById("profileUsername").textContent = username;
+    document.getElementById("headerUsername").textContent = username;
+
+    document.getElementById("profileEmail").textContent =
+        user.email || "Brak adresu email";
+
+    document.getElementById("avatar").textContent =
+        username.charAt(0).toUpperCase();
+
+    if (profile && profile.avatar_url) {
+        document.getElementById("avatar").style.backgroundImage =
+            `url('${profile.avatar_url}')`;
+
+        document.getElementById("avatar").style.backgroundSize = "cover";
+        document.getElementById("avatar").style.backgroundPosition = "center";
+        document.getElementById("avatar").textContent = "";
+    }
+
+    loading.style.display = "none";
+    app.style.display = "block";
+}
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (!error) {
+        window.location.href = "login.html";
+    } else {
+        alert("Nie udało się wylogować. Spróbuj ponownie.");
+    }
+});
+
+function comingSoon() {
+    alert("Ta funkcja pojawi się w kolejnych etapach rozwoju NextLife 🚀");
+}
+
+initDashboard();
+</script>
+
+</body>
+</html>
