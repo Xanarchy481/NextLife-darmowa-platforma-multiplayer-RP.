@@ -1,428 +1,83 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>NextLife</title>
+<title>NextLife | Twoje miasto. Twoje życie.</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #080914;
-    color: white;
-}
-
-header {
-    width: 100%;
-    padding: 15px 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #080914;
-    border-bottom: 1px solid #252538;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-.logo {
-    font-size: 28px;
-    font-weight: 900;
-    letter-spacing: 1px;
-}
-
-.logo span {
-    color: #d82cdb;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-}
-
-nav a {
-    text-decoration: none;
-    color: #ddd;
-    font-size: 14px;
-    transition: 0.3s;
-}
-
-nav a:hover {
-    color: white;
-}
-
-/* LOGIN BUTTON */
-
-.login-button {
-    background: linear-gradient(90deg, #d52bd8, #4777ff);
-    padding: 10px 22px;
-    border-radius: 10px;
-    color: white !important;
-    font-weight: bold;
-    border: none;
-    cursor: pointer;
-    font-size: 14px;
-    transition: 0.3s;
-}
-
-.login-button:hover {
-    transform: scale(1.05);
-    opacity: 0.9;
-}
-
-/* SCROLL */
-
-#start,
-#about,
-#features,
-#login {
-    scroll-margin-top: 100px;
-}
-
-/* HERO */
-
-.hero {
-    min-height: 525px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 80px 20px;
-    background: radial-gradient(circle at top, #39205b 0%, #15152c 35%, #080914 75%);
-}
-
-.hero h1 {
-    font-size: clamp(45px, 8vw, 80px);
-    font-weight: 900;
-    line-height: 1.1;
-    margin-bottom: 20px;
-}
-
-.gradient-text {
-    background: linear-gradient(90deg, #df31d9, #497bff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.hero p {
-    max-width: 650px;
-    font-size: 18px;
-    line-height: 1.6;
-    color: #d0d0e0;
-    margin-bottom: 30px;
-}
-
-.main-button {
-    display: inline-block;
-    padding: 15px 32px;
-    border: none;
-    border-radius: 10px;
-    background: linear-gradient(90deg, #d52bd8, #4777ff);
-    color: white;
-    font-weight: bold;
-    font-size: 16px;
-    text-decoration: none;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.main-button:hover {
-    transform: scale(1.05);
-    opacity: 0.9;
-}
-
-.main-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    transform: none;
-}
-
-.status {
-    margin-top: 25px;
-    color: #aaa;
-}
-
-/* SECTIONS */
-
-section.content-section {
-    padding: 80px 7%;
-    text-align: center;
-}
-
-section h2 {
-    font-size: 36px;
-    margin-bottom: 20px;
-}
-
-.section-description {
-    color: #aaa;
-    max-width: 700px;
-    margin: 0 auto 40px;
-    line-height: 1.6;
-}
-
-/* CARDS */
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 25px;
-    max-width: 1100px;
-    margin: auto;
-}
-
-.card {
-    background: #131425;
-    border: 1px solid #292941;
-    border-radius: 15px;
-    padding: 30px;
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    border-color: #884bda;
-}
-
-.card h3 {
-    font-size: 22px;
-    margin-bottom: 15px;
-}
-
-.card p {
-    color: #aaa;
-    line-height: 1.6;
-}
-
-#about {
-    background: #0c0d19;
-}
-
-#features {
-    background: #080914;
-}
-
-#login {
-    background: #0c0d19;
-}
-
-#login .card {
-    min-height: 230px;
-}
-
-/* AUTH FORMS */
-
-.auth-form {
-    margin-top: 25px;
-    text-align: left;
-}
-
-.auth-form input {
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 15px;
-    background: #080914;
-    border: 1px solid #33334d;
-    border-radius: 8px;
-    color: white;
-    font-size: 15px;
-    outline: none;
-}
-
-.auth-form input:focus {
-    border-color: #884bda;
-}
-
-.auth-form input::placeholder {
-    color: #777;
-}
-
-.auth-form .main-button {
-    width: 100%;
-}
-
-.form-message {
-    margin-top: 15px;
-    font-size: 14px;
-    line-height: 1.5;
-    min-height: 20px;
-    overflow-wrap: anywhere;
-}
-
-.form-message.success {
-    color: #4ade80;
-}
-
-.form-message.error {
-    color: #ff6b6b;
-}
-
-.form-message.info {
-    color: #aaa;
-}
-
-.auth-switch {
-    margin-top: 15px;
-    color: #aaa;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-.auth-switch button {
-    background: none;
-    border: none;
-    color: #c65cff;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 14px;
-}
-
-.auth-switch button:hover {
-    color: #fff;
-}
-
-.hidden {
-    display: none !important;
-}
-
-.logged-in-card {
-    max-width: 700px;
-    margin: auto;
-}
-
-.user-email {
-    color: #c65cff;
-    margin: 15px 0;
-    overflow-wrap: anywhere;
-}
-
-.logout-button {
-    margin-top: 15px;
-    background: #252538;
-    border: 1px solid #44445e;
-    padding: 12px 25px;
-    border-radius: 8px;
-    color: white;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.logout-button:hover {
-    background: #383852;
-}
-
-/* FOOTER */
-
-footer {
-    padding: 25px;
-    text-align: center;
-    color: #777;
-    border-top: 1px solid #252538;
-    font-size: 14px;
-}
-
-/* MOBILE */
-
-@media (max-width: 650px) {
-    header {
-        padding: 15px 5%;
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-    }
-
-    .logo {
-        font-size: 24px;
-    }
-
-    .hero h1 {
-        font-size: 45px;
-    }
-
-    .hero p {
-        font-size: 16px;
-    }
-
-    section.content-section {
-        padding: 60px 5%;
-    }
-
-    section h2 {
-        font-size: 30px;
-    }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:#080914;color:white}
+header{width:100%;padding:18px 7%;display:flex;align-items:center;justify-content:space-between;background:rgba(8,9,20,.92);border-bottom:1px solid #252538;position:sticky;top:0;z-index:1000;backdrop-filter:blur(15px)}
+.logo{font-size:28px;font-weight:900;letter-spacing:1px}
+.logo span{color:#d82cdb}
+nav{display:flex;align-items:center;gap:25px}
+nav a{text-decoration:none;color:#ddd;font-size:14px;transition:.3s}
+nav a:hover{color:white}
+.login-button,.main-button{background:linear-gradient(90deg,#d52bd8,#4777ff);padding:12px 24px;border-radius:10px;color:white!important;font-weight:bold;border:none;cursor:pointer;text-decoration:none;transition:.3s;display:inline-block}
+.login-button:hover,.main-button:hover{transform:translateY(-2px);opacity:.92}
+.hero{min-height:650px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 20px;background:radial-gradient(circle at 50% 0%,#482269 0%,#17162d 35%,#080914 75%)}
+.hero h1{font-size:clamp(45px,8vw,90px);font-weight:900;line-height:1.1;margin-bottom:25px}
+.gradient-text{background:linear-gradient(90deg,#df31d9,#497bff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{max-width:700px;font-size:18px;line-height:1.7;color:#d0d0e0;margin-bottom:35px}
+.status{margin-top:30px;color:#aaa;font-size:14px}
+.content-section{padding:90px 7%;text-align:center}
+.content-section h2{font-size:38px;margin-bottom:20px}
+.section-description{color:#aaa;max-width:700px;margin:0 auto 45px;line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:25px;max-width:1100px;margin:auto}
+.card{background:#131425;border:1px solid #292941;border-radius:16px;padding:32px;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:#884bda;box-shadow:0 10px 35px #884bda15}
+.card h3{font-size:22px;margin-bottom:15px}
+.card p{color:#aaa;line-height:1.7}
+#about{background:#0c0d19}
+#features{background:#080914}
+footer{padding:28px;text-align:center;color:#777;border-top:1px solid #252538;font-size:14px}
+@media(max-width:650px){
+header{padding:15px 5%;flex-direction:column;gap:15px}
+nav{flex-wrap:wrap;justify-content:center;gap:15px}
+.logo{font-size:24px}
+.hero{min-height:550px}
+.hero h1{font-size:45px}
+.hero p{font-size:16px}
+.content-section{padding:65px 5%}
+.content-section h2{font-size:30px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- MENU -->
-
 <header>
-
     <div class="logo">N<span>×</span> NEXTLIFE</div>
 
     <nav>
         <a href="#start">Start</a>
         <a href="#about">O projekcie</a>
         <a href="#features">Funkcje</a>
-
-        <button
-            type="button"
-            class="login-button"
-            id="loginButton">
-            LOGIN
-        </button>
+        <a href="login.html" class="login-button">LOGIN</a>
     </nav>
-
 </header>
 
-<!-- START -->
-
 <section class="hero" id="start">
-
     <h1>
         TWOJE MIASTO.<br>
         <span class="gradient-text">TWOJE ŻYCIE.</span>
     </h1>
 
     <p>
-        NextLife — projekt płatnej platformy multiplayer RolePlay.
-        Tworzymy nowe możliwości dla społeczności graczy.
+        NextLife — projekt platformy multiplayer RolePlay.
+        Tworzymy nowe możliwości dla społeczności graczy,
+        serwerów i twórców.
     </p>
 
-    <a href="#about" class="main-button">
-        POZNAJ NEXTLIFE
-    </a>
+    <a href="#about" class="main-button">POZNAJ NEXTLIFE</a>
 
-    <div class="status">
-        • Projekt w budowie
-    </div>
-
+    <div class="status">● Projekt w budowie</div>
 </section>
 
-<!-- O PROJEKCIE -->
-
 <section class="content-section" id="about">
-
     <h2>O NextLife</h2>
 
     <p class="section-description">
@@ -432,10 +87,8 @@ footer {
     </p>
 
     <div class="cards">
-
         <div class="card">
             <h3>Nasza wizja</h3>
-
             <p>
                 Tworzymy platformę, która pozwoli graczom
                 budować własne historie i rozwijać swoje postacie.
@@ -444,7 +97,6 @@ footer {
 
         <div class="card">
             <h3>Dla społeczności</h3>
-
             <p>
                 Chcemy stworzyć miejsce dla graczy,
                 administratorów serwerów i twórców.
@@ -453,662 +105,44 @@ footer {
 
         <div class="card">
             <h3>Nasza przyszłość</h3>
-
             <p>
                 NextLife jest rozwijanym projektem.
                 Kolejne funkcje będą pojawiały się wraz z rozwojem platformy.
             </p>
         </div>
-
     </div>
-
 </section>
 
-<!-- FUNKCJE -->
-
 <section class="content-section" id="features">
-
     <h2>Funkcje</h2>
 
     <p class="section-description">
-        W przyszłości platforma będzie rozwijana
-        o kolejne funkcje.
+        Platforma będzie rozwijana o kolejne funkcje
+        tworzone z myślą o społeczności RolePlay.
     </p>
 
     <div class="cards">
-
         <div class="card">
             <h3>Konta</h3>
-
-            <p>
-                System kont użytkowników i profile graczy.
-            </p>
+            <p>System kont użytkowników i profile graczy.</p>
         </div>
 
         <div class="card">
             <h3>Serwery</h3>
-
-            <p>
-                Możliwość odkrywania i dołączania
-                do serwerów RolePlay.
-            </p>
+            <p>Możliwość odkrywania i dołączania do serwerów RolePlay.</p>
         </div>
 
         <div class="card">
             <h3>Launcher</h3>
-
-            <p>
-                W przyszłości planujemy własny launcher
-                platformy NextLife.
-            </p>
+            <p>W przyszłości planujemy własny launcher platformy NextLife.</p>
         </div>
-
     </div>
-
 </section>
-
-<!-- LOGOWANIE I REJESTRACJA -->
-
-<section class="content-section" id="login">
-
-    <h2>Witaj w NextLife</h2>
-
-    <p class="section-description" id="authDescription">
-        Zaloguj się na swoje konto lub stwórz nowe,
-        aby dołączyć do społeczności NextLife.
-    </p>
-
-    <!-- PANEL ZALOGOWANEGO UŻYTKOWNIKA -->
-
-    <div class="card logged-in-card hidden" id="loggedInPanel">
-
-        <h3>Witaj w NextLife!</h3>
-
-        <p>Jesteś zalogowany na konto:</p>
-
-        <div class="user-email" id="userEmail"></div>
-
-        <button
-            type="button"
-            class="logout-button"
-            id="logoutButton">
-            WYLOGUJ SIĘ
-        </button>
-
-        <div class="form-message" id="logoutMessage"></div>
-
-    </div>
-
-    <!-- KARTY LOGOWANIA I REJESTRACJI -->
-
-    <div class="cards" id="authCards">
-
-        <!-- LOGOWANIE -->
-
-        <div class="card">
-
-            <h3>Masz już konto?</h3>
-
-            <p>
-                Zaloguj się i wróć do swojej przygody.
-            </p>
-
-            <br>
-
-            <button
-                type="button"
-                class="main-button"
-                id="showLoginForm">
-                ZALOGUJ SIĘ
-            </button>
-
-            <form class="auth-form hidden" id="loginForm">
-
-                <input
-                    type="email"
-                    id="loginEmail"
-                    placeholder="Adres e-mail"
-                    autocomplete="email"
-                    required>
-
-                <input
-                    type="password"
-                    id="loginPassword"
-                    placeholder="Hasło"
-                    autocomplete="current-password"
-                    required>
-
-                <button
-                    type="submit"
-                    class="main-button"
-                    id="loginSubmit">
-                    ZALOGUJ SIĘ
-                </button>
-
-                <div
-                    class="form-message"
-                    id="loginMessage">
-                </div>
-
-                <div class="auth-switch">
-                    Nie masz konta?
-                    <button type="button" id="switchToRegister">
-                        Zarejestruj się
-                    </button>
-                </div>
-
-            </form>
-
-        </div>
-
-        <!-- REJESTRACJA -->
-
-        <div class="card">
-
-            <h3>Nie masz jeszcze konta?</h3>
-
-            <p>
-                Dołącz do NextLife i utwórz swoje konto.
-            </p>
-
-            <br>
-
-            <button
-                type="button"
-                class="main-button"
-                id="showRegisterForm">
-                ZAREJESTRUJ SIĘ
-            </button>
-
-            <form class="auth-form hidden" id="registerForm">
-
-                <input
-                    type="email"
-                    id="registerEmail"
-                    placeholder="Adres e-mail"
-                    autocomplete="email"
-                    required>
-
-                <input
-                    type="password"
-                    id="registerPassword"
-                    placeholder="Hasło (minimum 6 znaków)"
-                    autocomplete="new-password"
-                    minlength="6"
-                    required>
-
-                <input
-                    type="password"
-                    id="registerPasswordConfirm"
-                    placeholder="Powtórz hasło"
-                    autocomplete="new-password"
-                    minlength="6"
-                    required>
-
-                <button
-                    type="submit"
-                    class="main-button"
-                    id="registerSubmit">
-                    UTWÓRZ KONTO
-                </button>
-
-                <div
-                    class="form-message"
-                    id="registerMessage">
-                </div>
-
-                <div class="auth-switch">
-                    Masz już konto?
-                    <button type="button" id="switchToLogin">
-                        Zaloguj się
-                    </button>
-                </div>
-
-            </form>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- STOPKA -->
 
 <footer>
     © 2026 NextLife — Projekt w budowie.
     Nie jesteśmy powiązani z Rockstar Games.
 </footer>
-
-<!-- SUPABASE -->
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-
-/* =========================================
-   KONFIGURACJA SUPABASE
-========================================= */
-
-const SUPABASE_URL = "https://jcwvavqbahwpsqwqqije.supabase.co";
-
-const SUPABASE_KEY = "sb_publishable_RyoCYO3qTH1hcOFl7H9sBw_YQiQboog";
-
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
-
-/* =========================================
-   ELEMENTY STRONY
-========================================= */
-
-const loginButton = document.getElementById("loginButton");
-
-const loginForm = document.getElementById("loginForm");
-const registerForm = document.getElementById("registerForm");
-
-const showLoginFormButton = document.getElementById("showLoginForm");
-const showRegisterFormButton = document.getElementById("showRegisterForm");
-
-const switchToRegisterButton = document.getElementById("switchToRegister");
-const switchToLoginButton = document.getElementById("switchToLogin");
-
-const authCards = document.getElementById("authCards");
-const loggedInPanel = document.getElementById("loggedInPanel");
-
-const authDescription = document.getElementById("authDescription");
-
-const userEmail = document.getElementById("userEmail");
-
-const loginMessage = document.getElementById("loginMessage");
-const registerMessage = document.getElementById("registerMessage");
-const logoutMessage = document.getElementById("logoutMessage");
-
-const loginSubmit = document.getElementById("loginSubmit");
-const registerSubmit = document.getElementById("registerSubmit");
-
-const logoutButton = document.getElementById("logoutButton");
-
-
-/* =========================================
-   PRZYCISK LOGIN W MENU
-========================================= */
-
-loginButton.addEventListener("click", function() {
-
-    const section = document.getElementById("login");
-
-    section.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-
-    window.location.hash = "login";
-
-});
-
-
-/* =========================================
-   WIADOMOŚCI
-========================================= */
-
-function showMessage(element, message, type) {
-
-    element.textContent = message;
-
-    element.className = "form-message";
-
-    if (type) {
-        element.classList.add(type);
-    }
-
-}
-
-function clearMessages() {
-
-    showMessage(loginMessage, "", "");
-    showMessage(registerMessage, "", "");
-    showMessage(logoutMessage, "", "");
-
-}
-
-
-/* =========================================
-   OTWIERANIE FORMULARZY
-========================================= */
-
-function openLoginForm() {
-
-    loginForm.classList.remove("hidden");
-    registerForm.classList.add("hidden");
-
-    showLoginFormButton.classList.add("hidden");
-    showRegisterFormButton.classList.remove("hidden");
-
-    clearMessages();
-
-}
-
-function openRegisterForm() {
-
-    registerForm.classList.remove("hidden");
-    loginForm.classList.add("hidden");
-
-    showRegisterFormButton.classList.add("hidden");
-    showLoginFormButton.classList.remove("hidden");
-
-    clearMessages();
-
-}
-
-showLoginFormButton.addEventListener("click", openLoginForm);
-
-showRegisterFormButton.addEventListener("click", openRegisterForm);
-
-switchToRegisterButton.addEventListener("click", openRegisterForm);
-
-switchToLoginButton.addEventListener("click", openLoginForm);
-
-
-/* =========================================
-   REJESTRACJA
-========================================= */
-
-registerForm.addEventListener("submit", async function(event) {
-
-    event.preventDefault();
-
-    clearMessages();
-
-    const email = document.getElementById("registerEmail").value.trim();
-
-    const password = document.getElementById("registerPassword").value;
-
-    const confirmPassword = document.getElementById("registerPasswordConfirm").value;
-
-
-    /* SPRAWDZENIE HASEŁ */
-
-    if (password !== confirmPassword) {
-
-        showMessage(
-            registerMessage,
-            "Hasła nie są identyczne.",
-            "error"
-        );
-
-        return;
-
-    }
-
-    if (password.length < 6) {
-
-        showMessage(
-            registerMessage,
-            "Hasło musi mieć minimum 6 znaków.",
-            "error"
-        );
-
-        return;
-
-    }
-
-
-    registerSubmit.disabled = true;
-
-    registerSubmit.textContent = "TWORZENIE KONTA...";
-
-
-    try {
-
-        const { data, error } = await supabaseClient.auth.signUp({
-
-            email: email,
-
-            password: password
-
-        });
-
-
-        if (error) {
-            throw error;
-        }
-
-
-        /* JEŻELI WYMAGANE JEST POTWIERDZENIE EMAIL */
-
-        if (data.user && !data.session) {
-
-            showMessage(
-                registerMessage,
-                "Konto zostało utworzone! Sprawdź swoją skrzynkę e-mail i kliknij link potwierdzający. Następnie możesz się zalogować.",
-                "success"
-            );
-
-            registerForm.reset();
-
-        } else {
-
-            showMessage(
-                registerMessage,
-                "Konto zostało utworzone i jesteś zalogowany!",
-                "success"
-            );
-
-        }
-
-    } catch (error) {
-
-        showMessage(
-            registerMessage,
-            "Błąd rejestracji: " + error.message,
-            "error"
-        );
-
-    } finally {
-
-        registerSubmit.disabled = false;
-
-        registerSubmit.textContent = "UTWÓRZ KONTO";
-
-    }
-
-});
-
-
-/* =========================================
-   LOGOWANIE
-========================================= */
-
-loginForm.addEventListener("submit", async function(event) {
-
-    event.preventDefault();
-
-    clearMessages();
-
-    const email = document.getElementById("loginEmail").value.trim();
-
-    const password = document.getElementById("loginPassword").value;
-
-
-    loginSubmit.disabled = true;
-
-    loginSubmit.textContent = "LOGOWANIE...";
-
-
-    try {
-
-        const { data, error } = await supabaseClient.auth.signInWithPassword({
-
-            email: email,
-
-            password: password
-
-        });
-
-
-        if (error) {
-            throw error;
-        }
-
-
-        showMessage(
-            loginMessage,
-            "Logowanie zakończone sukcesem!",
-            "success"
-        );
-
-
-        loginForm.reset();
-
-        updateAuthUI(data.user);
-
-
-    } catch (error) {
-
-        showMessage(
-            loginMessage,
-            "Błąd logowania: " + error.message,
-            "error"
-        );
-
-    } finally {
-
-        loginSubmit.disabled = false;
-
-        loginSubmit.textContent = "ZALOGUJ SIĘ";
-
-    }
-
-});
-
-
-/* =========================================
-   WYLOGOWANIE
-========================================= */
-
-logoutButton.addEventListener("click", async function() {
-
-    logoutButton.disabled = true;
-
-    logoutButton.textContent = "WYLOGOWYWANIE...";
-
-
-    try {
-
-        const { error } = await supabaseClient.auth.signOut();
-
-        if (error) {
-            throw error;
-        }
-
-        showMessage(
-            logoutMessage,
-            "Zostałeś wylogowany.",
-            "success"
-        );
-
-        updateAuthUI(null);
-
-
-    } catch (error) {
-
-        showMessage(
-            logoutMessage,
-            "Błąd wylogowania: " + error.message,
-            "error"
-        );
-
-    } finally {
-
-        logoutButton.disabled = false;
-
-        logoutButton.textContent = "WYLOGUJ SIĘ";
-
-    }
-
-});
-
-
-/* =========================================
-   WYGLĄD STRONY PO ZALOGOWANIU
-========================================= */
-
-function updateAuthUI(user) {
-
-    if (user) {
-
-        authCards.classList.add("hidden");
-
-        loggedInPanel.classList.remove("hidden");
-
-        authDescription.textContent =
-            "Twoje konto NextLife jest aktywne.";
-
-        userEmail.textContent = user.email;
-
-        loginButton.textContent = "KONTO";
-
-    } else {
-
-        authCards.classList.remove("hidden");
-
-        loggedInPanel.classList.add("hidden");
-
-        authDescription.textContent =
-            "Zaloguj się na swoje konto lub stwórz nowe, aby dołączyć do społeczności NextLife.";
-
-        userEmail.textContent = "";
-
-        loginButton.textContent = "LOGIN";
-
-    }
-
-}
-
-
-/* =========================================
-   SPRAWDZANIE SESJI PRZY OTWARCIU STRONY
-========================================= */
-
-async function checkSession() {
-
-    const { data, error } = await supabaseClient.auth.getSession();
-
-    if (error) {
-
-        console.error("Błąd sprawdzania sesji:", error.message);
-
-        updateAuthUI(null);
-
-        return;
-
-    }
-
-    updateAuthUI(data.session ? data.session.user : null);
-
-}
-
-
-/* =========================================
-   OBSŁUGA ZMIAN SESJI
-========================================= */
-
-supabaseClient.auth.onAuthStateChange(function(event, session) {
-
-    updateAuthUI(session ? session.user : null);
-
-});
-
-
-/* =========================================
-   START
-========================================= */
-
-checkSession();
-
-</script>
 
 </body>
 </html>
