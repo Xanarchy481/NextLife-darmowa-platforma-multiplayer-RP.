@@ -1,1 +1,186 @@
-z2
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rejestracja | NextLife</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#080914;color:white;min-height:100vh}
+header{padding:20px 7%;border-bottom:1px solid #252538;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:28px;font-weight:900}
+.logo span{color:#d82cdb}
+header a{color:#ddd;text-decoration:none}
+.main{min-height:calc(100vh - 75px);display:flex;justify-content:center;align-items:center;padding:30px 20px;background:radial-gradient(circle at top,#39205b 0%,#15152c 35%,#080914 75%)}
+.card{width:100%;max-width:450px;background:#131425;border:1px solid #292941;border-radius:18px;padding:35px}
+h1{text-align:center;font-size:32px;margin-bottom:10px}
+.gradient{background:linear-gradient(90deg,#df31d9,#497bff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.description{text-align:center;color:#aaa;line-height:1.6;margin-bottom:30px}
+input{width:100%;padding:14px;margin-bottom:15px;background:#080914;border:1px solid #33334d;border-radius:8px;color:white;font-size:15px;outline:none}
+input:focus{border-color:#884bda}
+input::placeholder{color:#777}
+button{width:100%;padding:14px;border:none;border-radius:10px;background:linear-gradient(90deg,#d52bd8,#4777ff);color:white;font-weight:bold;font-size:15px;cursor:pointer;transition:.3s}
+button:hover{transform:scale(1.02);opacity:.9}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.message{margin-top:15px;font-size:14px;line-height:1.6;text-align:center;overflow-wrap:anywhere}
+.success{color:#4ade80}
+.error{color:#ff6b6b}
+.info{color:#aaa}
+.links{text-align:center;margin-top:22px;color:#aaa;font-size:14px;line-height:2}
+.links a{color:#c65cff;text-decoration:none;font-weight:bold}
+.links a:hover{color:white}
+.back{display:block;text-align:center;margin-top:20px;color:#aaa;text-decoration:none;font-size:14px}
+.back:hover{color:white}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">N<span>×</span> NEXTLIFE</div>
+<a href="index.html">← Strona główna</a>
+</header>
+
+<div class="main">
+
+<div class="card">
+
+<h1><span class="gradient">REJESTRACJA</span></h1>
+
+<p class="description">
+Stwórz swoje konto NextLife i dołącz do społeczności.
+</p>
+
+<form id="registerForm">
+
+<input
+type="email"
+id="email"
+placeholder="Adres e-mail"
+autocomplete="email"
+required>
+
+<input
+type="password"
+id="password"
+placeholder="Hasło (minimum 6 znaków)"
+autocomplete="new-password"
+minlength="6"
+required>
+
+<input
+type="password"
+id="confirmPassword"
+placeholder="Powtórz hasło"
+autocomplete="new-password"
+minlength="6"
+required>
+
+<button type="submit" id="registerButton">
+UTWÓRZ KONTO
+</button>
+
+</form>
+
+<div class="message" id="message"></div>
+
+<div class="links">
+Masz już konto?
+<br>
+<a href="login.html">ZALOGUJ SIĘ</a>
+</div>
+
+<a href="index.html" class="back">← Powrót na stronę główną</a>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const SUPABASE_URL = "https://jcwvavqbahwpsqwqqije.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_RyoCYO3qTH1hcOFl7H9sBw_YQiQboog";
+
+const supabaseClient = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+const form = document.getElementById("registerForm");
+const message = document.getElementById("message");
+const button = document.getElementById("registerButton");
+
+function showMessage(text,type){
+message.textContent=text;
+message.className="message "+type;
+}
+
+/* REJESTRACJA */
+
+form.addEventListener("submit",async function(event){
+
+event.preventDefault();
+
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const confirmPassword=document.getElementById("confirmPassword").value;
+
+if(password !== confirmPassword){
+
+showMessage("Hasła nie są identyczne.","error");
+return;
+
+}
+
+if(password.length < 6){
+
+showMessage("Hasło musi mieć minimum 6 znaków.","error");
+return;
+
+}
+
+button.disabled=true;
+button.textContent="TWORZENIE KONTA...";
+
+try{
+
+const {data,error}=await supabaseClient.auth.signUp({
+
+email:email,
+password:password
+
+});
+
+if(error) throw error;
+
+showMessage(
+"Konto zostało utworzone! Przenosimy Cię na stronę logowania...",
+"success"
+);
+
+/* PRZENIESIENIE DO LOGOWANIA */
+
+setTimeout(function(){
+
+window.location.href="login.html?registered=1";
+
+},2000);
+
+}catch(error){
+
+showMessage("Błąd rejestracji: "+error.message,"error");
+
+button.disabled=false;
+button.textContent="UTWÓRZ KONTO";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
